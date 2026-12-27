@@ -1,26 +1,27 @@
 # Task 4 – Firewall Setup and Configuration
 
 ## Objective
-To configure and manage Windows Defender Firewall rules to control incoming network traffic.
+To configure and test basic firewall rules on Windows and Linux to control incoming network traffic.
 
 ## Tools Used
-- Windows Defender Firewall with Advanced Security
-- Command Prompt (Administrator)
-- Netsh Command-Line Utility
+- Windows Defender Firewall
+- Ubuntu (VirtualBox)
+- UFW (Uncomplicated Firewall)
+- Command Prompt
+- Linux Terminal
 
-## Activities Performed
+## 1. Windows Firewall Configuration
 
-1. Opened Windows Defender Firewall with Advanced Security.
-2. Viewed the existing inbound firewall rules.
-3. Created a new inbound rule to block TCP port 23 (Telnet).
-4. Applied the rule to Domain, Private, and Public profiles.
-5. Verified the rule using the Netsh command.
-6. Successfully deleted the temporary firewall rule.
-7. Verified that the rule was removed.
+- Opened Windows Defender Firewall with Advanced Security.
+- Viewed existing inbound firewall rules.
+- Created an inbound rule to block TCP port 23 (Telnet).
+- Applied the rule to Domain, Private, and Public profiles.
+- Verified the rule using Command Prompt.
+- Removed the temporary blocking rule.
 
-## Commands Used
+### Commands Used
 
-**View firewall rule:**
+**Verify firewall rule:**
 ```cmd
 netsh advfirewall firewall show rule name="Block_Telnet_Port_23" verbose
 ```
@@ -30,15 +31,70 @@ netsh advfirewall firewall show rule name="Block_Telnet_Port_23" verbose
 netsh advfirewall firewall delete rule name="Block_Telnet_Port_23"
 ```
 
-**Verify rule removal:**
+**Verify removal:**
 ```cmd
 netsh advfirewall firewall show rule name="Block_Telnet_Port_23"
 ```
 
-## Result
+## 2. Linux Firewall Configuration (Ubuntu)
 
-Successfully created and verified an inbound firewall rule blocking TCP port 23. The temporary rule was subsequently removed, restoring the previous firewall configuration.
+- Checked the UFW firewall status.
+- Configured the default incoming policy as DENY.
+- Configured the default outgoing policy as ALLOW.
+- Allowed incoming SSH traffic on TCP port 22.
+- Enabled the UFW firewall.
+- Added a rule to block incoming TCP traffic on port 23.
+- Verified the firewall rules.
+- Removed the temporary port 23 blocking rule.
 
-## Learning Outcome
+### Commands Used
 
-Learned how to manage Windows Firewall rules, control incoming network traffic, block specific ports, and verify firewall configurations.
+**Check firewall status:**
+```bash
+sudo ufw status verbose
+```
+
+**Allow SSH:**
+```bash
+sudo ufw allow 22/tcp
+```
+
+**Set default policies:**
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+```
+
+**Enable firewall:**
+```bash
+sudo ufw enable
+```
+
+**Block Telnet port:**
+```bash
+sudo ufw deny 23/tcp
+```
+
+**Verify rules:**
+```bash
+sudo ufw status numbered
+```
+
+**Remove blocking rule:**
+```bash
+sudo ufw delete deny 23/tcp
+```
+
+## 3. Result
+
+Successfully configured and verified firewall rules on Windows and Ubuntu Linux. Tested the rule configuration by checking the applied firewall settings and removed the temporary blocking rules after verification.
+
+No independent live connection test was performed.
+
+## 4. Learning Outcome
+
+- Understood basic firewall operations.
+- Learned to allow and block network traffic using firewall rules.
+- Gained practical experience with Windows Defender Firewall and Linux UFW.
+- Understood inbound and outbound traffic filtering.
+- Learned to verify and remove firewall rules.
